@@ -1,0 +1,134 @@
+.navbar {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 62px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 17, 32, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+.navbar-inner {
+  width: min(1100px, calc(100% - 32px));
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: #f8faff;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.navbar-brand:hover {
+  transform: translateY(-1px);
+  background: #19253b;
+}
+
+.navbar-brand span {
+  color: var(--accent);
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.navbar-links a {
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: #b6c1d5;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.navbar-links a:hover,
+.navbar-links a:focus-visible,
+.navbar-links a.is-active {
+  background: #202a43;
+  color: #c4baff;
+}
+
+.navbar-brand:focus-visible,
+.navbar-links a:focus-visible,
+.navbar-toggle:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.navbar-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color 180ms ease;
+}
+
+.navbar-toggle:hover {
+  background: #202a43;
+}
+
+.navbar-toggle span {
+  display: block;
+  height: 2px;
+  margin: 5px 0;
+  border-radius: 999px;
+  background: #edf2ff;
+}
+
+@media (max-width: 760px) {
+  .navbar-inner {
+    width: calc(100% - 32px);
+  }
+
+  .navbar-toggle {
+    display: block;
+  }
+
+  .navbar-links {
+    position: absolute;
+    top: 62px;
+    right: 16px;
+    width: 210px;
+    display: none;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #111a2e;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  }
+
+  .navbar-links.is-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .navbar-links a {
+    padding: 12px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-brand,
+  .navbar-links a,
+  .navbar-toggle {
+    transition: none;
+  }
+}

@@ -1,0 +1,104 @@
+.github-section {
+  background: #0b1120;
+}
+
+.github-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #162238;
+}
+
+.github-profile-mark {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(167, 157, 255, 0.25);
+  border-radius: 16px;
+  background: #29264d;
+  color: #c9c1ff;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.github-profile-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.github-profile-copy > span {
+  color: #8d9bb2;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.github-profile-copy h3 {
+  margin: 4px 0;
+  color: #f1f5ff;
+  font-size: 20px;
+}
+
+.github-profile-copy p {
+  margin: 0;
+  color: #b6c1d5;
+  font-size: 13px;
+}
+
+.github-profile-card > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(167, 157, 255, 0.35);
+  border-radius: 9px;
+  background: #29264d;
+  color: #e2ddff;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease;
+}
+
+.github-profile-card > a:hover {
+  transform: translateY(-2px);
+  background: #38336b;
+}
+
+.github-profile-card > a:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .github-profile-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 20px;
+  }
+
+  .github-profile-copy {
+    flex-basis: calc(100% - 74px);
+  }
+
+  .github-profile-card > a {
+    margin-left: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .github-profile-card > a {
+    transition: none;
+  }
+}
